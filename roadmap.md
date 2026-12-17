@@ -11,3 +11,8 @@
 - [x] Stage 3: record-level + temporary permissions, bulk actions, view-as-user (§12, 13, 20, 22, 23)
 - [x] Switch staff pages from standard roles to permissions (dashboard.view opens the staff area)
 - [x] Stage 4: sessions, activity, audit log, role audit, activity center, super admin mobile (§15–18, 25, 26, 29)
+
+## Cyber security continuation
+- [ ] Quotations: item pricing, discount, tax, validity, customer acceptance/rejection
+- [ ] Accepted quotation to invoice conversion and private customer invoice view
+- [ ] Check quotation calculations, access and screens

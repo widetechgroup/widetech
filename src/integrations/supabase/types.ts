@@ -555,6 +555,70 @@ export type Database = {
           },
         ]
       }
+      cyber_invoices: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          customer_id: string
+          discount_total: number
+          id: string
+          invoice_code: string
+          items: NonNullable<Json>
+          quotation_id: string
+          subtotal: number
+          tax_total: number
+          terms: string
+          total: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          customer_id: string
+          discount_total: number
+          id?: string
+          invoice_code?: string
+          items: NonNullable<Json>
+          quotation_id: string
+          subtotal: number
+          tax_total: number
+          terms?: string
+          total: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          customer_id?: string
+          discount_total?: number
+          id?: string
+          invoice_code?: string
+          items?: NonNullable<Json>
+          quotation_id?: string
+          subtotal?: number
+          tax_total?: number
+          terms?: string
+          total?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cyber_invoices_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cyber_invoices_quotation_id_fkey"
+            columns: ["quotation_id"]
+            isOneToOne: true
+            referencedRelation: "cyber_quotations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cyber_projects: {
         Row: {
           actual_end: string | null
@@ -643,6 +707,79 @@ export type Database = {
           },
           {
             foreignKeyName: "cyber_projects_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "cyber_service_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cyber_quotations: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          customer_id: string
+          discount_total: number
+          id: string
+          items: NonNullable<Json>
+          quotation_code: string
+          request_id: string | null
+          status: string
+          subtotal: number
+          tax_total: number
+          terms: string
+          total: number
+          updated_at: string
+          valid_until: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          customer_id: string
+          discount_total?: number
+          id?: string
+          items?: NonNullable<Json>
+          quotation_code?: string
+          request_id?: string | null
+          status?: string
+          subtotal?: number
+          tax_total?: number
+          terms?: string
+          total?: number
+          updated_at?: string
+          valid_until?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          customer_id?: string
+          discount_total?: number
+          id?: string
+          items?: NonNullable<Json>
+          quotation_code?: string
+          request_id?: string | null
+          status?: string
+          subtotal?: number
+          tax_total?: number
+          terms?: string
+          total?: number
+          updated_at?: string
+          valid_until?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cyber_quotations_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cyber_quotations_request_id_fkey"
             columns: ["request_id"]
             isOneToOne: false
             referencedRelation: "cyber_service_requests"
@@ -2128,6 +2265,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      invoice_cyber_quote: { Args: { _id: string }; Returns: string }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       log_report_access: {
         Args: { _action: string; _report: string }
@@ -2144,6 +2282,10 @@ export type Database = {
           permission_key: string
           scope: string
         }[]
+      }
+      respond_cyber_quote: {
+        Args: { _id: string; _status: string }
+        Returns: undefined
       }
       scope_allows: {
         Args: {

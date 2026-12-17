@@ -14,6 +14,7 @@ import { MyCyberProjects } from "@/components/CyberProjects";
 import { MyCyberFindings } from "@/components/CyberAssessments";
 import { MyCyberIncidents } from "@/components/CyberIncidents";
 import { MyCyberReports } from "@/components/CyberReports";
+import { MyCyberQuotations } from "@/components/CyberQuotations";
 
 export const Route = createFileRoute("/_authenticated/requests")({
   head: () => ({
@@ -208,6 +209,7 @@ function RequestsPage() {
       <MyCyberFindings />
       <MyCyberIncidents />
       <MyCyberReports />
+      <div className="mt-10"><MyCyberQuotations /></div>
       <QuotesProjects />
 
       <RequestDialog open={requestOpen} onOpenChange={setRequestOpen} services={services} />
